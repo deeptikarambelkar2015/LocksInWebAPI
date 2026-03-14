@@ -1,0 +1,9 @@
+$jobs = 1..20 | ForEach-Object {
+    Start-Job {
+        Invoke-RestMethod -Method Post -Uri "https://localhost:7036/api/Counter/increment"
+    }
+}
+
+$jobs | Wait-Job
+$jobs | Receive-Job
+
